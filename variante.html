@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Cooktop Fictício 5 Bocas · página de teste</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Cooktop Fictício 5 Bocas",
+  "sku": "TESTE-0002",
+  "description": "Produto inventado para testar a escolha de voltagem de um leitor de preços. Não está à venda.",
+  "offers": {
+    "@type": "Offer",
+    "price": "1022.90",
+    "priceCurrency": "BRL",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem 8rem; color: #222; }
+  .aviso { background: #fff4ce; border: 1px solid #e0c060; padding: .75rem 1rem; border-radius: 6px; }
+  .de { text-decoration: line-through; color: #777; margin: 0; }
+  .preco { margin: 0; }
+  .preco .valor { font-size: 2rem; font-weight: 700; }
+  .preco sup { font-size: .55em; font-weight: 400; }
+  .opcoes { list-style: none; padding: 0; display: flex; gap: .5rem; }
+  .opcoes li { border: 1px solid #999; border-radius: 4px; padding: .25rem .75rem; cursor: pointer; }
+  .opcoes li.sel { border: 2px solid #222; font-weight: 700; }
+  .opcoes li.off { color: #bbb; border-style: dashed; cursor: not-allowed; }
+  .faixa { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid #ccc;
+           padding: 1rem; display: flex; gap: 1rem; align-items: center; justify-content: center; }
+</style>
+</head>
+<body>
+<p class="aviso">Página de teste. O produto é inventado e não está à venda.</p>
+<h1>Cooktop Fictício 5 Bocas</h1>
+<div class="oferta">
+  <p>Código: TESTE-0002</p>
+  <p class="de">R$ 1.141,90</p>
+  <p class="preco"><span class="valor"><sup>R$</sup>1.022<sup>90</sup></span> à vista</p>
+  <p>Voltagem:</p>
+  <ul class="opcoes">
+    <li class="opcao" title="Voltagem: 110V">110V</li>
+    <li class="opcao sel" title="Voltagem: 220V">220V</li>
+    <li class="opcao off" title="Voltagem: Bivolt">Bivolt</li>
+  </ul>
+  <button class="comprar">Adicionar ao carrinho</button>
+</div>
+<div class="faixa" id="faixa">
+  <span>Esta página de teste finge usar cookies.</span>
+  <button type="button">Aceitar</button>
+  <button type="button">Rejeitar</button>
+</div>
+<script>
+  // a escolha muda só a marcação na própria página (sem navegação); a opção «off» não muda nada
+  document.querySelectorAll('.opcoes li').forEach(li => li.addEventListener('click', () => {
+    if (li.classList.contains('off')) return;
+    document.querySelectorAll('.opcoes li').forEach(x => x.classList.remove('sel'));
+    li.classList.add('sel');
+  }));
+  document.querySelectorAll('#faixa button').forEach(b => b.addEventListener('click', () => {
+    document.getElementById('faixa').remove();
+  }));
+</script>
+</body>
+</html>
